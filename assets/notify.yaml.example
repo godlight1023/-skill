@@ -1,0 +1,31 @@
+# 通知配置（首次配置成功后由 Agent 写入 config/notify.yaml）
+# 注意：不在这里写明文 secret，只写环境变量名。
+
+enabled: false            # true = 跑完自动发通知
+channel: none             # none | feishu_webhook | feishu_app
+
+# --- 群机器人 ---
+webhook:
+  env: LARK_WEBHOOK_URL   # 环境变量名，值是完整 hook 地址
+  group_name: ""          # 哪个群，便于留痕时写清"发到哪"
+
+# --- 应用机器人（支持按人分发）---
+app:
+  app_id: ""              # cli_xxx，可明文
+  secret_env: LARK_APP_SECRET
+  token_cache: false      # 是否复用 tenant_access_token（有效期约 2 小时）
+
+# --- 收件人：按 owner 分发 ---
+# mode: single = 只发跑批人；by_owner = 按单据审批人各发各的
+route:
+  mode: single
+  default_open_id: ""     # single 模式下的收件人
+  people:                 # by_owner 模式下的映射，key 用工号/系统账号
+    # zhangsan: {name: 张三, open_id: ou_xxx}
+
+# --- 发送策略 ---
+policy:
+  only_on: always        # always | has_exception | all_pass  （分级节流）
+  merge_per_person: true # 一人多条结果合并成一条卡片
+  max_items_in_card: 5   # 卡片里最多列几笔异常明细
+  quiet_hours: "22:00-08:00"  # 此区间只落文件不发消息

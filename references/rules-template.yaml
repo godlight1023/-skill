@@ -1,0 +1,53 @@
+# rules.yaml 模板（Agent 审批规则文件）
+# 规则卡七项：id / name / type / scope / condition / verdict_on_hit / source / owner / version
+# 第一版控制在 10–15 条以内；改一条 → diff 预览 → 人确认 → version + 1
+
+version: 3
+updated_at: "2026-12-18"
+updated_by: "财务部-王XX"
+
+rules:
+  - id: R-01
+    name: 金额对不上
+    type: hard                # hard | soft | exception
+    scope: 付款申请
+    condition: "发票合计(价税合计) 与 申请单金额 的差额绝对值 > 0.01"
+    threshold: 0.01
+    verdict_on_hit: 需复核      # 通过 | 需复核 | 驳回
+    source: "付款审批制度 第 12 条"
+    owner: "财务部-王XX"
+    version: 3
+
+  - id: R-02
+    name: 缺发票
+    type: hard
+    scope: 付款申请
+    condition: "attachment_count(发票) == 0 且 非预付类"
+    verdict_on_hit: 需复核
+    source: "近 20 笔判例访谈"
+    owner: "财务部-王XX"
+    version: 2
+
+  - id: R-03
+    name: 事由与发票品名不匹配
+    type: soft
+    scope: 报销单
+    condition: "报销事由与发票品名/开票内容语义一致"
+    verdict_on_hit: 需复核
+    source: "专家口述"
+    owner: "财务部-李XX"
+    version: 1
+
+  - id: R-09
+    name: 长期供应商先票后款（白名单例外）
+    type: exception
+    scope: 付款申请
+    condition: "供应商 ∈ 白名单 且 已备案先票后款"
+    verdict_on_hit: 通过
+    source: "例外白名单 v1"
+    owner: "财务部-王XX"
+    version: 1
+
+# 判定优先级：exception 白名单命中 → 直接按例外结论；
+# hard 命中 → 以硬规则为准；soft 只在 hard 全部通过后补充判断。
+# 冲突无法判断 → 结论「需复核」并写明冲突的规则 ID。

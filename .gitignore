@@ -1,0 +1,23 @@
+# 本地配置：规则文件、通知配置、状态（可能含人员映射与环境变量名）
+config/
+
+# 运行产物
+*.log
+*.jsonl
+out/
+runs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器
+.vscode/
+.idea/

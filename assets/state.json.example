@@ -1,0 +1,29 @@
+{
+  "_说明": "状态文件：记录首次配置走到哪一步，避免重复提问。由 Agent 维护，不要手改。",
+  "state_version": 1,
+  "rules": {
+    "path": "",
+    "version": "",
+    "confirmed_by": "",
+    "confirmed_at": ""
+  },
+  "notify": {
+    "configured": false,
+    "channel": "none",
+    "checked_at": "",
+    "last_error": ""
+  },
+  "people": {
+    "mapped": false,
+    "count": 0
+  },
+  "run": {
+    "mode": "",
+    "last_run_at": "",
+    "last_mode_reason": ""
+  },
+  "answers": {
+    "send_feishu": null,
+    "has_rules": null
+  }
+}
