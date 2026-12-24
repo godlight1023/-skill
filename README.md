@@ -18,6 +18,7 @@ references/
 scripts/
   check_amounts.py           金额差额校验（不心算）
   check_feishu.py            飞书通知自检：凭证 → 机器人能力 → 试发
+  send_feishu_notify.py      结果分发：按审批人（owner）路由，支持 lark-cli / 应用机器人 / 群机器人，带 --dry-run
 assets/
   notify.yaml.example        通知配置模板
   state.json.example         配置进度状态模板

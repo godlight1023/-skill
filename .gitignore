@@ -6,6 +6,7 @@ config/
 *.jsonl
 out/
 runs/
+logs/
 
 # Python
 __pycache__/

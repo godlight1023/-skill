@@ -102,6 +102,13 @@ python scripts/check_feishu.py --webhook https://open.feishu.cn/open-apis/bot/v2
 ```
 
 - 多人（张三、李四各收各的）：走应用机器人，**按结果里的 `owner` 查映射表分发**；映射 key 用工号而非中文名。单据里没有审批人字段时汇总发跑批人，不要拆分发（宁可少发，不能错发）。
+- 结果分发用脚本，别手搓请求：先 `--dry-run` 看路由和文案，确认后再真发。
+
+```bash
+python scripts/send_feishu_notify.py --input results.jsonl --dry-run   # 只看发给谁、说什么
+python scripts/send_feishu_notify.py --input results.jsonl             # 真发
+python scripts/send_feishu_notify.py --input results.csv --to ou_xxx   # 汇总给一个人
+```
 
 ## 试跑（现场 30 分钟 / 项目 1–2 周）
 
